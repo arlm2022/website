@@ -8,6 +8,21 @@
 <link rel="alternate" hreflang="de" href="https://arlmev.de/">
 <link rel="alternate" hreflang="zh" href="https://arlmev.de/zh/">
 <link rel="canonical" href="https://arlmev.de/">
+<script>
+/* Sprachweiche (Ersatz für die .htaccess-Regel, die auf GitHub Pages nicht wirkt):
+   Ist Chinesisch die erste Browsersprache, geht es beim ersten Besuch nach /zh/.
+   Nicht bei /?lang=de und nicht, wenn man von einer Seite dieser Website kommt.
+   Ohne Cookie und ohne Speicher im Browser. */
+(function () {
+  try {
+    var l = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    if (!/^zh/i.test(l)) return;
+    if (/(^|[?&])lang=de(&|$)/.test(location.search)) return;
+    if (document.referrer && new URL(document.referrer).host === location.host) return;
+    location.replace("zh/");
+  } catch (e) {}
+})();
+</script>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
 <script src="js/site.js" defer></script>
