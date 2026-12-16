@@ -121,6 +121,7 @@ Logo 里的黄是偏柠檬的 `#f0ea5a`，网站用更饱和的 `#ffe100`。logo
 - 不用框架、不加载外部脚本、不写 cookie / localStorage、不做统计。
 - 关掉 JS 页面必须照样能用（链接都是真链接，图片链接指向原图）。
 - JS 生成的按钮都有 `aria-label`（德/中按页面语言），菜单有 `aria-expanded`，Esc 可关闭。
+- 例外：`index.html` 的 `<head>` 里有一段内联的语言跳转（浏览器首选中文 → `zh/`；`?lang=de` 或从本站页面过来时不跳）。GitHub Pages 不认 `.htaccess`，所以用它代替那条服务器规则。
 
 ## 9. 图片与内容
 
