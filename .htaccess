@@ -1,0 +1,26 @@
+# Alte Adressen der Website von 2022 dauerhaft umleiten
+Redirect 301 /about-us.html /#verein
+Redirect 301 /contact-us.html /#kontakt
+Redirect 301 /sitemap.html /
+Redirect 301 /articles.html /satzung.html
+Redirect 301 /Satzung.html /satzung.html
+
+# Arbeitsdateien nicht ausliefern
+RedirectMatch 404 ^/(DESIGN\.md|tools/.*)$
+
+# Sprachweiche: Wer zum ersten Mal auf die Startseite kommt und dessen Browser
+# Chinesisch als erste Sprache angibt, landet auf /zh/.
+# Nicht umgeleitet wird, wer von einer Seite dieser Website kommt (z. B. über
+# den Link „Deutsch“) oder /?lang=de aufruft. Ohne Cookie (siehe Datenschutz).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Accept-Language} ^zh [NC]
+  RewriteCond %{QUERY_STRING} !(^|&)lang=de(&|$)
+  RewriteCond "%{HTTP_HOST}@@%{HTTP_REFERER}" "!^([^@]+)@@https?://\1(/|$)" [NC]
+  RewriteRule ^(index\.html)?$ /zh/ [R=302,L]
+</IfModule>
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/(index\.html)?$#">
+    Header merge Vary Accept-Language
+  </If>
+</IfModule>

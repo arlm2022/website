@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-labelledby="t">
+  <title id="t">Ein selbst gebauter Lernroboter folgt einer schwarzen Linie auf der Wettbewerbsmatte, daneben eine Pusteblume</title>
+  <defs>
+    <linearGradient id="mat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3f3ee"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="hub" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e9e9e4"/>
+    </linearGradient>
+    <g id="seed">
+      <path d="M0 0 L0 -16" stroke="#6b6b5e" stroke-width="1.4"/>
+      <path d="M0 -16 l-9 -9 M0 -16 l-4 -12 M0 -16 l0 -13 M0 -16 l4 -12 M0 -16 l9 -9" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="0" cy="1" rx="1.6" ry="3" fill="#6b6b5e"/>
+    </g>
+  </defs>
+
+  <!-- competition mat in perspective -->
+  <path d="M70 300 H570 L640 440 H0 Z" fill="url(#mat)"/>
+  <path d="M70 300 H570" stroke="#d8d4b0" stroke-width="2"/>
+  <!-- start box + coloured zones -->
+  <path d="M96 318 h86 l-10 34 h-96 Z" fill="none" stroke="#1747c9" stroke-width="3"/>
+  <path d="M470 316 h70 l14 30 h-78 Z" fill="#e53935" opacity=".85"/>
+  <path d="M492 370 h80 l18 40 h-92 Z" fill="#43a047" opacity=".85"/>
+  <!-- black line the robot follows -->
+  <path d="M120 440 C170 380 230 352 320 350 S470 330 520 302" fill="none" stroke="#161616" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- robot shadow -->
+  <ellipse cx="318" cy="372" rx="132" ry="16" fill="#000" opacity=".16"/>
+
+  <!-- rear wheel (far) -->
+  <circle cx="404" cy="318" r="44" fill="#2b2b2b"/>
+  <circle cx="404" cy="318" r="20" fill="#9aa0a6"/>
+  <!-- chassis beams -->
+  <rect x="210" y="272" width="210" height="34" rx="17" fill="#c9cdd2"/>
+  <g fill="#8d939a">
+    <circle cx="230" cy="289" r="6"/><circle cx="256" cy="289" r="6"/><circle cx="282" cy="289" r="6"/>
+    <circle cx="308" cy="289" r="6"/><circle cx="334" cy="289" r="6"/><circle cx="360" cy="289" r="6"/>
+    <circle cx="386" cy="289" r="6"/>
+  </g>
+  <!-- colour sensor at the front, looking at the line -->
+  <rect x="180" y="300" width="42" height="40" rx="8" fill="#ffffff" stroke="#161616" stroke-width="4"/>
+  <circle cx="201" cy="326" r="9" fill="#161616"/>
+  <circle cx="201" cy="326" r="4" fill="#4fc3f7"/>
+  <!-- hub -->
+  <rect x="232" y="150" width="170" height="126" rx="18" fill="url(#hub)" stroke="#161616" stroke-width="5"/>
+  <rect x="232" y="150" width="170" height="26" rx="13" fill="#ffe100" stroke="#161616" stroke-width="5"/>
+  <!-- 5x5 light matrix showing a smile -->
+  <g transform="translate(270 188)" fill="#3a3a3a">
+    <rect x="0" y="0" width="14" height="14" rx="3"/><rect x="20" y="0" width="14" height="14" rx="3"/><rect x="40" y="0" width="14" height="14" rx="3"/><rect x="60" y="0" width="14" height="14" rx="3"/><rect x="80" y="0" width="14" height="14" rx="3"/>
+    <rect x="0" y="20" width="14" height="14" rx="3"/><rect x="40" y="20" width="14" height="14" rx="3"/><rect x="80" y="20" width="14" height="14" rx="3"/>
+    <rect x="0" y="40" width="14" height="14" rx="3"/><rect x="20" y="40" width="14" height="14" rx="3"/><rect x="40" y="40" width="14" height="14" rx="3"/><rect x="60" y="40" width="14" height="14" rx="3"/><rect x="80" y="40" width="14" height="14" rx="3"/>
+    <rect x="20" y="60" width="14" height="14" rx="3"/><rect x="40" y="60" width="14" height="14" rx="3"/><rect x="60" y="60" width="14" height="14" rx="3"/>
+  </g>
+  <g transform="translate(270 188)" fill="#ffe100">
+    <rect x="20" y="20" width="14" height="14" rx="3"/><rect x="60" y="20" width="14" height="14" rx="3"/>
+    <rect x="0" y="60" width="14" height="14" rx="3"/><rect x="80" y="60" width="14" height="14" rx="3"/>
+    <rect x="0" y="80" width="14" height="14" rx="3" opacity="0"/>
+  </g>
+  <!-- front wheel (near) -->
+  <circle cx="246" cy="322" r="50" fill="#161616"/>
+  <circle cx="246" cy="322" r="38" fill="#2f2f2f"/>
+  <circle cx="246" cy="322" r="22" fill="#b5bac0"/>
+  <circle cx="246" cy="322" r="7" fill="#6d737a"/>
+  <path d="M220 290 a40 40 0 0 1 34 -16" fill="none" stroke="#555" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- dandelion (Löwenzahn) -->
+  <path d="M566 302 C560 250 556 200 560 150" fill="none" stroke="#3d7a2a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M566 300 c-24 -8 -40 -26 -44 -50 c18 8 34 22 44 50 Z" fill="#4f9a35"/>
+  <g transform="translate(560 128)">
+    <circle r="40" fill="#ffffff" opacity=".55"/>
+    <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round">
+      <path d="M0 0 L0 -38 M0 0 L19 -33 M0 0 L33 -19 M0 0 L38 0 M0 0 L33 19 M0 0 L19 33 M0 0 L0 38 M0 0 L-19 33 M0 0 L-33 19 M0 0 L-38 0 M0 0 L-33 -19 M0 0 L-19 -33"/>
+      <path d="M0 0 L10 -37 M0 0 L27 -27 M0 0 L37 -10 M0 0 L37 10 M0 0 L27 27 M0 0 L10 37 M0 0 L-10 37 M0 0 L-27 27 M0 0 L-37 10 M0 0 L-37 -10 M0 0 L-27 -27 M0 0 L-10 -37" opacity=".8"/>
+    </g>
+    <circle r="7" fill="#8a7d3a"/>
+  </g>
+  <!-- seeds drifting -->
+  <use href="#seed" transform="translate(500 70) rotate(-18)"/>
+  <use href="#seed" transform="translate(452 40) rotate(-30) scale(.85)"/>
+  <use href="#seed" transform="translate(395 92) rotate(-12) scale(.75)"/>
+  <use href="#seed" transform="translate(612 50) rotate(10) scale(.8)"/>
+</svg>
