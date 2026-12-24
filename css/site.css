@@ -290,6 +290,7 @@ p { margin: 0 0 1em; }
 .extras { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .extras li { border: var(--edge); border-radius: var(--r); overflow: hidden; background: var(--paper); box-shadow: var(--lift); }
 .extras img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: var(--edge); }
+.extras .crop-low { object-position: 50% 68%; } /* keeps the lettering at the top of the picture out */
 .extras h4 { margin: 16px 18px 6px; }
 .extras p { margin: 0 18px 18px; font-size: 16px; color: #2b2b2b; }
 @media (max-width: 1000px) { .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
