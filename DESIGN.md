@@ -65,7 +65,7 @@ Logo 里的黄是偏柠檬的 `#f0ea5a`，网站用更饱和的 `#ffe100`。logo
 | 小字（标签、导航、页脚） | 15–16px | 1.5 | 400–600 |
 | 图注 / 日期 | 14px | 1.4 | 400–700 |
 
-中文页面正文行高可放到 1.75（`:lang(zh) body`）。标题不要全大写；德文长词靠 `hyphens: auto` 断行。
+中文页面正文行高可放到 1.75（`:lang(zh) body`）。中文首页大标题只在标点后换行（`word-break: keep-all`），字号 `clamp(32px, 5.6vw, 60px)`，860px 以下 `clamp(32px, 11vw, 60px)`，行高 1.1，保证最长的一段（8 个字）放得下一行。标题不要全大写；德文长词靠 `hyphens: auto` 断行。
 
 ## 4. 间距与布局
 
@@ -107,7 +107,7 @@ Logo 里的黄是偏柠檬的 `#f0ea5a`，网站用更饱和的 `#ffe100`。logo
 
 **导航 CTA** `.top nav .cta`：黄底黑边药丸，放在导航最后（语言切换之前）。
 
-**媒体卡片**（活动回顾用）：照片 / 视频在上（10px 圆角，固定比例 4:3 或 3:4，`object-fit: cover`），下面是日期徽章 + `h3` + 一两段文字。视频用原生 `<video controls preload="none" poster>`，不自动播放、不嵌入第三方播放器。图片必须写 `width`/`height` 和 `loading="lazy"`。海报类图片（带大段中文的宣传图）只在中文页或没有照片时用。
+**媒体卡片**（活动回顾用）：照片 / 视频在上（10px 圆角，固定比例 4:3 或 3:4，`object-fit: cover`），下面是日期徽章 + `h3` + 一两段文字。横版视频加 `.wide`：独占一行，比例 3:2，照片排在下面两列。视频用原生 `<video controls preload="none" poster>`，不自动播放、不嵌入第三方播放器。图片必须写 `width`/`height` 和 `loading="lazy"`。海报类图片（带大段中文的宣传图）只在中文页或没有照片时用。
 
 **日期徽章**：药丸，ink 底黄字，14px 700，例如 `25.04.2026`（德）/ `2026年4月25日`（中）。
 
@@ -134,7 +134,7 @@ Logo 里的黄是偏柠檬的 `#f0ea5a`，网站用更饱和的 `#ffe100`。logo
 
 **全页唯一的滚动动画：巡线小机器人** `.bot`（`site.js` 的 `initBot`）。一个俯视的 SPIKE 小车（黄车身、黑色主控、红色颜色传感器，64×54px，内联 SVG，`aria-hidden`）随页面滚动沿成长路线的黑线前进：桌面横向，860px 以下竖向（车头朝下）。经过的站点加 `.reached`（黄色 + 黑色双圈）。用 `requestAnimationFrame` 节流，只改 `transform`。"减少动态效果"时小车停在起点、不点亮站点。别处不要再加滚动动画。
 
-**唯一的自动播放：Hero 短视频** `media/hero-matte.mp4`：机器人在比赛场地上运行，5 秒、无声音轨、`muted loop playsinline`，≤ 300 KB，带 `poster`（`images/hero-matte.jpg`）。`site.js` 加一个 44px 黄色暂停/播放按钮；系统设置了"减少动态效果"时不自动播放。其他视频照旧：不自动播放、带控件。若需要过渡：`150ms ease-out`，只动颜色/透明度；包在 `@media (prefers-reduced-motion: no-preference)` 里。视频不自动播放。
+**唯一的自动播放：Hero 短视频** `media/hero-matte.mp4`：机器人在比赛场地上运行，5 秒、无声音轨、`muted loop playsinline`，≤ 300 KB，带 `poster`（`images/hero-matte.jpg`）。`site.js` 加一个 44px 黄色暂停/播放按钮；图注最宽 `100% - 88px`，可以换行，不能被按钮盖住；系统设置了"减少动态效果"时不自动播放。其他视频照旧：不自动播放、带控件。若需要过渡：`150ms ease-out`，只动颜色/透明度；包在 `@media (prefers-reduced-motion: no-preference)` 里。视频不自动播放。
 
 ## 8. JavaScript
 
@@ -142,7 +142,7 @@ Logo 里的黄是偏柠檬的 `#f0ea5a`，网站用更饱和的 `#ffe100`。logo
 - 不用框架、不加载外部脚本、不写 cookie / localStorage、不做统计。
 - 关掉 JS 页面必须照样能用（链接都是真链接，图片链接指向原图）。
 - JS 生成的按钮都有 `aria-label`（德/中按页面语言），菜单有 `aria-expanded`，Esc 可关闭。
-- 例外：`index.html` 的 `<head>` 里有一段内联的语言跳转（浏览器首选中文 → `zh/`；`?lang=de` 或从本站页面过来时不跳）。GitHub Pages 不认 `.htaccess`，所以用它代替那条服务器规则。
+- 例外：`index.html` 的 `<head>` 里有一段内联的语言跳转（浏览器首选中文 → `zh/`；`?lang=de` 或从本站页面过来时不跳；跳转时保留 `#` 锚点，所以两种语言的区块 id 必须一致）。GitHub Pages 不认 `.htaccess`，所以用它代替那条服务器规则。
 
 ## 9. 图片与内容
 
