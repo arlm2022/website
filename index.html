@@ -23,6 +23,7 @@
 /* Sprachweiche (Ersatz für die .htaccess-Regel, die auf GitHub Pages nicht wirkt):
    Ist Chinesisch die erste Browsersprache, geht es beim ersten Besuch nach /zh/.
    Nicht bei /?lang=de und nicht, wenn man von einer Seite dieser Website kommt.
+   Der Anker (z. B. #mitmachen) bleibt erhalten, er heißt auf beiden Seiten gleich.
    Ohne Cookie und ohne Speicher im Browser. */
 (function () {
   try {
@@ -30,7 +31,7 @@
     if (!/^zh/i.test(l)) return;
     if (/(^|[?&])lang=de(&|$)/.test(location.search)) return;
     if (document.referrer && new URL(document.referrer).host === location.host) return;
-    location.replace("zh/");
+    location.replace("zh/" + location.hash);
   } catch (e) {}
 })();
 </script>

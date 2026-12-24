@@ -8,6 +8,7 @@ Neuer Beitrag: Eintrag oben in POSTS ergänzen, Bilder nach images/aktuelles/
 Medien: ("img", datei, alt_de, alt_zh)       Foto
         ("poster", datei, alt_de, alt_zh)    Plakat (wird nicht beschnitten)
         ("video", datei, alt_de, alt_zh, poster_bild)
+        ("video", datei, alt_de, alt_zh, poster_bild, "wide")   Querformat: ganze Zeile, Fotos darunter
 """
 from html import escape
 from pathlib import Path
@@ -150,7 +151,7 @@ POSTS = [
          zh=("从博物馆到蓝天：飞行之旅",
              ["3 月 16 日参观德意志博物馆飞机展、体验飞行模拟；3 月 23 日在航空老师指导下亲手搭建带螺旋桨和控制器的固定翼飞机。",
               "5 月 17 日在啤酒节草坪首飞。"]),
-         media=[("video", "2025-flug", "Video: Erstflug auf der Theresienwiese", "视频：啤酒节草坪首飞", "2025-flug"),
+         media=[("video", "2025-flug", "Video: Erstflug auf der Theresienwiese", "视频：啤酒节草坪首飞", "2025-flug-video", "wide"),
                 ("img", "2025-flugzeugbau", "Kinder bauen Flugmodelle", "孩子们搭建飞机模型"),
                 ("img", "2025-museum-flug", "Gruppe im Deutschen Museum", "德意志博物馆参观")]),
     dict(id="wro-2025", date="2025-05-17",
@@ -235,6 +236,7 @@ def media_html(items, lang, pre):
         return ""
     out = []
     single = len(items) == 1
+    has_wide = any(it[0] == "video" and "wide" in it[5:] for it in items)
     for it in items:
         kind, name = it[0], it[1]
         alt = it[2] if lang == "de" else it[3]
@@ -242,7 +244,7 @@ def media_html(items, lang, pre):
             w, h = size(it[4])
             ar = f' style="aspect-ratio:{w}/{h}"' if single else ""
             out.append(
-                f'<figure class="vid"><video controls preload="none" playsinline width="{w}" height="{h}"{ar} '
+                f'<figure class="vid{" wide" if "wide" in it[5:] else ""}"><video controls preload="none" playsinline width="{w}" height="{h}"{ar} '
                 f'poster="{pre}images/aktuelles/{it[4]}.jpg" aria-label="{escape(alt)}">'
                 f'<source src="{pre}media/{name}.mp4" type="video/mp4">'
                 f'<a href="{pre}media/{name}.mp4">{L[lang]["video_fallback"]}</a></video></figure>')
@@ -253,7 +255,7 @@ def media_html(items, lang, pre):
             out.append(
                 f'<figure class="{cls}"><a href="{pre}images/aktuelles/{name}.jpg">'
                 f'<img src="{pre}images/aktuelles/{name}.jpg" alt="{escape(alt)}" width="{w}" height="{h}"{ar} loading="lazy" decoding="async"></a></figure>')
-    return f'<div class="media n{min(len(items), 3)}">' + "".join(out) + "</div>"
+    return f'<div class="media n{2 if has_wide else min(len(items), 3)}">' + "".join(out) + "</div>"
 
 
 def page(lang):

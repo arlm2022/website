@@ -80,6 +80,9 @@ p { margin: 0 0 1em; }
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: var(--ink);
 }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+/* Chinese headline: break only after punctuation, sized so the longest part (8 characters) fits one line */
+.hero h1:lang(zh) { word-break: keep-all; line-height: 1.1; font-size: clamp(32px, 5.6vw, 60px); }
+@media (max-width: 860px) { .hero h1:lang(zh) { font-size: clamp(32px, 11vw, 60px); } }
 .hero .lead { font-size: clamp(18px, 1.5vw, 20px); max-width: 34em; }
 .shot { position: relative; margin: 0; transform: rotate(2deg); }
 .shot img, .shot video {
@@ -88,7 +91,8 @@ p { margin: 0 0 1em; }
 }
 .shot figcaption {
   position: absolute; right: 16px; bottom: 16px; background: var(--ink); color: #fff;
-  font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+  font-size: 14px; font-weight: 700; line-height: 1.35; padding: 5px 12px; border-radius: 16px;
+  max-width: calc(100% - 88px); /* stays clear of the 44px pause button, may wrap */
 }
 .vid-btn { /* pause/play for the hero loop (added by site.js) */
   position: absolute; left: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%;
@@ -112,6 +116,7 @@ p { margin: 0 0 1em; }
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); }
   .shot { margin: 24px 8px 0 16px; }
+  .shot figcaption { font-size: 13px; }
   .badge { width: 104px; height: 104px; top: -36px; left: -12px; font-size: 13px; }
   .badge b, :lang(zh) .badge b { font-size: 16px; }
 }
@@ -420,6 +425,8 @@ p { margin: 0 0 1em; }
 }
 .media .poster img { object-fit: contain; }
 .media video { object-fit: contain; background: var(--ink); }
+.media .wide { grid-column: 1 / -1; } /* landscape video: full row, photos below */
+.media .wide video { aspect-ratio: 3 / 2; }
 .media.n1 img, .media.n1 video { width: 100%; max-height: 560px; object-fit: contain; } /* ratio set inline */
 .media.n1:has(.poster) { grid-template-columns: minmax(0, 320px); }
 
