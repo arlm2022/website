@@ -34,6 +34,10 @@ jobs:
         run: |
           mkdir _site
           cp -r *.html robots.txt sitemap.xml css js images media zh _site/
+          # Alte Adresse von 2022 mit großem S. Erst hier angelegt, weil Satzung.html
+          # und satzung.html sich unter Windows und macOS im Repo überschreiben würden.
+          # articles.html leitet bereits auf satzung.html weiter.
+          cp articles.html _site/Satzung.html
           # Keine Jekyll-Verarbeitung, Dateien unverändert ausliefern
           touch _site/.nojekyll
           echo "Inhalt von _site:"

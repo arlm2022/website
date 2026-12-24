@@ -51,7 +51,7 @@ POSTS = [
              ["Für die WRO-Saison 2027 suchen wir Jugendliche von 10 bis 18 Jahren mit etwas Programmiererfahrung. Wir teilen die Teams nach Alter, Bau- und Programmierkenntnissen ein und starten in den Kategorien Starter Mission und RoboMission. Das Training beginnt im September.",
               "Bis zu den Sommerferien kann man samstags von 13 bis 15 Uhr in Raum 202 zuschauen und mitmachen."]),
          zh=("新赛季竞赛队招募",
-             ["新赛季招收 10–18 岁、有一定编程基础的青少年，按年龄、搭建和编程能力分组，参加 WRO Starter Mission 和 RoboMission 的比赛。9 月开始正式训练。",
+             ["WRO 2027 赛季招收 10–18 岁、有一定编程基础的青少年，按年龄、搭建和编程能力分组，参加 WRO Starter Mission 和 RoboMission 的比赛。9 月开始正式训练。",
               "放假前每周六 13–15 点可以来 202 教室参观体验。"]),
          media=[]),
     dict(id="trier-2026", date="2026-06-19",
@@ -72,7 +72,7 @@ POSTS = [
          media=[("poster", "2026-microbit", "Plakat: micro:bit-Workshop am 24. Mai", "海报：5 月 24 日 micro:bit 工作坊")]),
     dict(id="germering-2026", date="2026-05-15",
          de=("Germering: drei Starter-Teams, drei erste Preise",
-             ["Beim WRO-Regionalwettbewerb in Germering haben alle drei Teams in der Kategorie Starter Mission mit sehr hohen Punktzahlen einen 1. Preis gewonnen."]),
+             ["Beim WRO-Regionalwettbewerb in Germering am 15. Mai haben alle drei Teams in der Kategorie Starter Mission mit sehr hohen Punktzahlen einen 1. Preis gewonnen."]),
          zh=("Germering 赛区：三支 Starter 队伍全部一等奖",
              ["5 月 15 日 WRO Germering 赛区比赛中，协会三支 Starter Mission 队伍以超高分全部获得一等奖。"]),
          media=[("video", "2026-germering", "Video: Siegerehrung in Germering", "视频：Germering 赛区颁奖", "2026-germering")]),
@@ -199,7 +199,7 @@ L = {
                jump="Springen zu",
                start_h="2020: Start", start_p="Der Verein wird gegründet, seit Januar 2022 ist er im Vereinsregister eingetragen.",
                more="Neue Termine stehen zuerst auf <a href=\"https://www.rednote.com/user/profile/63a81e5700000000260059ac\">Rednote</a>. Fragen und Anmeldung: <a href=\"mailto:contact@arlmev.de\">contact@arlmev.de</a>.",
-               nav=[("./#angebot", "Angebot"), ("./#wettbewerbe", "Wettbewerbe"), ("aktuelles.html", "Aktuelles"), ("./#mitmachen", "Mitmachen"), ("./#verein", "Verein"), ("./#kontakt", "Kontakt")],
+               nav=[("./#angebot", "Angebot"), ("./#wettbewerbe", "Wettbewerbe"), ("aktuelles.html", "Aktuelles"), ("./#verein", "Verein"), ("./#kontakt", "Kontakt"), ("./#mitmachen", "Mitmachen")],
                lang_link=('<a class="lang" href="zh/aktuelles.html" hreflang="zh" lang="zh">中文</a>'),
                navlabel="Hauptnavigation", pre="", logo_alt="ARLM – AI Robot Löwenzahn Verein in München e.V.",
                foot=[("satzung.html", "Satzung"), ("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz")],
@@ -212,7 +212,7 @@ L = {
                jump="跳到",
                start_h="2020：起点", start_p="协会成立，2022 年 1 月在慕尼黑法院完成社团注册。",
                more="最新课程和活动请关注<a href=\"https://www.rednote.com/user/profile/63a81e5700000000260059ac\">小红书</a>。咨询报名：<a href=\"mailto:contact@arlmev.de\">contact@arlmev.de</a>。",
-               nav=[("./#angebot", "课程活动"), ("./#wettbewerbe", "比赛"), ("aktuelles.html", "活动动态"), ("./#mitmachen", "加入我们"), ("./#verein", "协会"), ("./#kontakt", "联系")],
+               nav=[("./#angebot", "课程活动"), ("./#wettbewerbe", "比赛"), ("aktuelles.html", "活动动态"), ("./#verein", "协会"), ("./#kontakt", "联系"), ("./#mitmachen", "加入我们")],
                lang_link='<a class="lang" href="../aktuelles.html" hreflang="de" lang="de">Deutsch</a>',
                navlabel="主导航", pre="../", logo_alt="ARLM 慕尼黑蒲公英智能机器人协会",
                foot=[("../satzung.html", "Satzung"), ("../impressum.html", "Impressum"), ("../datenschutz.html", "Datenschutz")],
@@ -281,7 +281,7 @@ def page(lang):
             f'</article></li>')
     rows.append(f'<li class="start"><h2>{c["start_h"]}</h2><p>{c["start_p"]}</p></li>')
     nav = "\n      ".join(
-        f'<a href="{h}"' + (' aria-current="page"' if h == "aktuelles.html" else "") + f">{t}</a>" for h, t in c["nav"])
+        ('<a class="cta"' if h.endswith("#mitmachen") else "<a") + f' href="{h}"' + (' aria-current="page"' if h == "aktuelles.html" else "") + f">{t}</a>" for h, t in c["nav"])
     foot = "\n    ".join(f'<a href="{h}" hreflang="de">{t}</a>' if lang == "zh" else f'<a href="{h}">{t}</a>' for h, t in c["foot"])
     jump = " ".join(f'<li><a href="#j{y}">{y}</a></li>' for y in years)
     return f"""<!DOCTYPE html>

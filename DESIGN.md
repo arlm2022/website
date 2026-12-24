@@ -97,7 +97,7 @@ Logo 里的黄是偏柠檬的 `#f0ea5a`，网站用更饱和的 `#ffe100`。logo
 **导航** `.top`：白底粘顶，底部发丝线，logo 44px 高。链接 ink 色 600 字重，hover 下划线；当前页 `aria-current="page"`、首页当前区块 `.here` 加 2px 下划线。语言切换是带 2px 边框的药丸。
 761–940px（平板）字号 15px、间距 10px、logo 36px，让德文菜单保持一行。760px 以下（有 JS 时）：60px 高的粘顶条 = logo 36px + 语言药丸 + 44×44 汉堡按钮（三条 3px 粗线，打开时变 ×）；菜单从条下展开，19px 大字、每行约 50px、底部 4px ink 粗线。没有 JS 时退回到换行显示的全部链接。
 
-**贴纸卡片**（`.levels li`、`.extras li`、`.latest a`、`.how li`、`.way`）：白底（`.way.kids` 黑底）、3px ink 边、16px 圆角（两扇门 24px）、`--lift` 投影。带图卡片图片在上，图下 3px 黑线。可点击的卡片 hover 时上移 2px、投影加大（仅在 `prefers-reduced-motion: no-preference` 下）。标签 `.tags` 用 `--yellow-soft` 小块。
+**贴纸卡片**（`.levels li`、`.extras li`、`.latest a`、`.how li`、`.way`）：白底（`.way.kids` 黑底）、3px ink 边、16px 圆角（两扇门 24px）、`--lift` 投影。带图卡片图片在上，图下 3px 黑线。图片顶部有文字时加 `.crop-low`，把裁切位置下移。可点击的卡片 hover 时上移 2px、投影加大（仅在 `prefers-reduced-motion: no-preference` 下）。标签 `.tags` 用 `--yellow-soft` 小块。
 
 **成长路线** `.levels`：3 个站点挂在一条 14px 黑线上，站点圆点用对应场地区颜色，标签 `.lv` 为彩色药丸白字。860px 以下改为左侧竖线。这是一个顺序（Level 1 → 3），所以可以编号。
 
@@ -105,7 +105,7 @@ Logo 里的黄是偏柠檬的 `#f0ea5a`，网站用更饱和的 `#ffe100`。logo
 
 **比分条** `.score`：黑底上 3 个大黄数字，6px 黄色顶线。
 
-**导航 CTA** `.top nav .cta`：黄底黑边药丸，放在导航最后（语言切换之前）。
+**导航 CTA** `.top nav .cta`：黄底黑边药丸，在所有页面都放在导航最后（语言切换之前）。
 
 **媒体卡片**（活动回顾用）：照片 / 视频在上（10px 圆角，固定比例 4:3 或 3:4，`object-fit: cover`），下面是日期徽章 + `h3` + 一两段文字。横版视频加 `.wide`：独占一行，比例 3:2，照片排在下面两列。视频用原生 `<video controls preload="none" poster>`，不自动播放、不嵌入第三方播放器。图片必须写 `width`/`height` 和 `loading="lazy"`。海报类图片（带大段中文的宣传图）只在中文页或没有照片时用。
 
