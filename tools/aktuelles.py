@@ -20,6 +20,19 @@ IMG = ROOT / "images" / "aktuelles"
 
 POSTS = [
     # ---------------------------------------------------------------- 2026
+    dict(id="einewelthaus-2026", date="2026-10-10",
+         de=("25 Jahre EineWeltHaus",
+             ["Am 10. Oktober hat das EineWeltHaus in München sein 25-jähriges Bestehen gefeiert. Unser Verein war eingeladen und hat mitgemacht.",
+              "Kinder konnten bei uns Spiele auf dem micro:bit ausprobieren und eine Lern-Drohne fliegen sehen."]),
+         zh=("EineWeltHaus 25 周年庆典",
+             ["10 月 10 日，慕尼黑 EineWeltHaus 庆祝成立 25 周年，协会受邀参加。",
+              "孩子们在现场试玩了 micro:bit 小游戏，还观看了编程无人机飞行。"]),
+         media=[("img", "2026-einewelthaus-drohne", "Ein Kind winkt der fliegenden Drohne zu", "孩子向飞行中的无人机挥手"),
+                ("img", "2026-einewelthaus-tauziehen", "Ein Junge spielt LED-Tauziehen auf dem micro:bit", "男孩在 micro:bit 上玩 LED 拔河"),
+                ("img", "2026-einewelthaus-punkt", "Ein Kind probiert das Reaktionsspiel „Schnapp den Punkt“ aus", "孩子试玩反应游戏“抓住光点”"),
+                ("img", "2026-einewelthaus-geburtstag", "micro:bit mit Anleitung „Alles Gute, EineWeltHaus!“", "micro:bit 和“Alles Gute, EineWeltHaus!”说明单"),
+                ("img", "2026-einewelthaus-schere", "Zwei micro:bits mit der Anleitung für Schere, Stein, Papier", "两块 micro:bit 和石头剪刀布说明单"),
+                ("img", "2026-einewelthaus-robomaster", "Rote Lern-Drohne RoboMaster TT auf der Anleitung", "红色 RoboMaster TT 编程无人机和说明单")]),
     dict(id="kaenguru-2026", date="2026-09-23",
          de=("Mathe-Känguru: mit dem Nationalteam nach Polen",
              ["Luca aus unserem Wettbewerbsteam hat beim Känguru der Mathematik 2026 in der Klassenstufe 9/10 so gut abgeschnitten, dass er Ende Juli mit dem deutschen Team zum internationalen Mathematik-Camp nach Zakopane fahren durfte.",
@@ -204,7 +217,8 @@ L = {
                navlabel="Hauptnavigation", pre="", logo_alt="ARLM – AI Robot Löwenzahn Verein in München e.V.",
                foot=[("satzung.html", "Satzung"), ("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz")],
                foot_lang='<a href="zh/aktuelles.html" hreflang="zh" lang="zh">中文</a>',
-               canon="https://arlmev.de/aktuelles.html", video_fallback="Video herunterladen"),
+               canon="https://arlmev.de/aktuelles.html", locale="de_DE", og_img="og-de.jpg",
+               og_alt="ARLM e.V.: Bau deinen Roboter. Tritt im Team an.", video_fallback="Video herunterladen"),
     "zh": dict(lang="zh-Hans", title="活动动态 – ARLM 慕尼黑蒲公英智能机器人协会",
                desc="慕尼黑蒲公英智能机器人协会的课程、营地和比赛回顾，附照片和视频。",
                h1="活动动态",
@@ -217,7 +231,8 @@ L = {
                navlabel="主导航", pre="../", logo_alt="ARLM 慕尼黑蒲公英智能机器人协会",
                foot=[("../satzung.html", "Satzung"), ("../impressum.html", "Impressum"), ("../datenschutz.html", "Datenschutz")],
                foot_lang='<a href="../aktuelles.html" hreflang="de" lang="de">Deutsch</a>',
-               canon="https://arlmev.de/zh/aktuelles.html", video_fallback="下载视频"),
+               canon="https://arlmev.de/zh/aktuelles.html", locale="zh_CN", og_img="og-zh.jpg",
+               og_alt="ARLM e.V.: 自己搭机器人，自己写程序，和队友去比赛", video_fallback="下载视频"),
 }
 
 
@@ -294,6 +309,17 @@ def page(lang):
 <link rel="alternate" hreflang="de" href="https://arlmev.de/aktuelles.html">
 <link rel="alternate" hreflang="zh" href="https://arlmev.de/zh/aktuelles.html">
 <link rel="canonical" href="{c['canon']}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARLM e.V.">
+<meta property="og:locale" content="{c['locale']}">
+<meta property="og:title" content="{c['title']}">
+<meta property="og:description" content="{c['desc']}">
+<meta property="og:url" content="{c['canon']}">
+<meta property="og:image" content="https://arlmev.de/images/{c['og_img']}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{c['og_alt']}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{pre}images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{pre}css/site.css">
 <script src="{pre}js/site.js" defer></script>
